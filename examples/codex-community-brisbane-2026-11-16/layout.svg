@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="800" viewBox="0 0 480 800">
+  <title>Codex Community Brisbane presenter badge</title>
+  <rect width="480" height="800" fill="#fff"/>
+  <rect x="12" y="12" width="456" height="776" fill="none" stroke="#111" stroke-width="4"/>
+  <rect x="12" y="12" width="456" height="205" fill="#111"/>
+  <g font-family="Arial, sans-serif" fill="#fff">
+    <text x="28" y="42" font-size="17" font-weight="700" letter-spacing=".6">{{event_upper}}</text>
+    <text x="452" y="42" text-anchor="end" font-family="monospace" font-size="13">{{date_label}}</text>
+    <path d="M29 56H451M29 157H451" fill="none" stroke="#fff" stroke-width="2"/>
+    <text x="23" y="141" font-size="100" font-weight="900" letter-spacing="-5">{{nickname}}</text>
+    <path d="M162 78V139" stroke="#fff" stroke-width="2"/>
+    <text x="181" y="97" font-family="monospace" font-size="14" letter-spacing="1">{{role_upper}}</text>
+    <text x="181" y="131" font-size="28" font-weight="700">({{name}})</text>
+    <text x="29" y="189" font-size="22" font-weight="700">{{time_label}}</text>
+    <text x="452" y="188" font-size="19" font-weight="700" text-anchor="end">{{venue}}</text>
+  </g>
+  <g fill="#111" font-family="Arial, sans-serif">
+    <text x="28" y="247" font-family="monospace" font-size="15" font-weight="700" letter-spacing="1">PROJECT SHOWCASE</text>
+    <text x="25" y="309" font-size="54" font-weight="900" letter-spacing="-2">{{title_1}}</text>
+    <text x="25" y="365" font-size="54" font-weight="900" letter-spacing="-2">{{title_2}}</text>
+    <text x="25" y="421" font-size="54" font-weight="900" letter-spacing="-2">{{title_3}}</text>
+    <text x="28" y="470" font-size="19" font-weight="600">{{subtitle}}</text>
+  </g>
+  <g stroke="#111" stroke-width="3" fill="#fff">
+    <path d="M350 284h46m-23 0v49m-29 0h58m-58 0v43m58-43v43m-58 0 29 25 29-25" fill="none"/>
+    <rect x="365" y="276" width="16" height="16" fill="#111"/>
+    <circle cx="344" cy="376" r="7"/>
+    <circle cx="402" cy="376" r="7"/>
+    <path d="M367 401h12v12h-12z" fill="#111"/>
+  </g>
+  <rect x="12" y="488" width="456" height="300" fill="#111"/>
+  <g font-family="monospace" font-weight="700" fill="#fff">
+    <text x="28" y="512" font-size="15" letter-spacing="1">SCAN TO OPEN</text>
+    <text x="280" y="512" font-size="15" letter-spacing="1">LINKS</text>
+    <text x="28" y="779" font-size="12">WHEEL CLICK: NEXT   HOLD: PREVIOUS</text>
+  </g>
+  <rect id="qr-box" x="28" y="526" width="231" height="231"/>
+  <rect id="link-menu" x="280" y="529" width="170" height="227" data-ink="#fff" data-paper="#111"/>
+</svg>

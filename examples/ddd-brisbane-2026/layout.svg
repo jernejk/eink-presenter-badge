@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="800" viewBox="0 0 480 800">
+  <title>JK Case File</title>
+  <rect width="480" height="800" fill="white"/>
+  <rect x="12" y="12" width="456" height="776" fill="none" stroke="#111" stroke-width="4"/>
+  <rect x="12" y="12" width="456" height="196" fill="#111"/>
+
+  <g fill="white" font-family="Arial, sans-serif">
+    <text x="28" y="43" font-size="20" font-weight="700" letter-spacing="0.9">{{event_upper}}</text>
+    <text x="452" y="43" font-size="16" font-weight="700" text-anchor="end">{{date_label}}</text>
+    <path d="M28 58H452M28 156H452" fill="none" stroke="white" stroke-width="2"/>
+    <text x="22" y="139" font-size="94" font-weight="900" letter-spacing="-5">{{nickname}}</text>
+    <path d="M156 81V137" stroke="white" stroke-width="2"/>
+    <text x="174" y="98" font-family="monospace" font-size="15" font-weight="700" letter-spacing="2">{{role_upper}}</text>
+    <text x="174" y="132" font-size="29" font-weight="700">({{name}})</text>
+    <text x="28" y="192" font-size="25" font-weight="700">{{time_label}}</text>
+    <path d="M131 170V194M300 170V194" stroke="white" stroke-width="2"/>
+    <text x="149" y="192" font-size="24" font-weight="700">{{room}}</text>
+    <g transform="rotate(-4 381 181)">
+      <rect x="319" y="168" width="124" height="27" fill="none" stroke="white" stroke-width="2"/>
+      <text id="phase" x="381" y="187" font-family="monospace" font-size="15" font-weight="700" text-anchor="middle">{{room_number}}</text>
+    </g>
+  </g>
+
+  <g fill="#111" font-family="Georgia, serif">
+    <text x="28" y="246" font-size="26" font-style="italic">{{title_1}}</text>
+    <text x="26" y="289" font-size="38" font-weight="700" letter-spacing="-0.35">{{title_2}}</text>
+    <text x="28" y="316" font-size="20" font-style="italic">{{subtitle}}</text>
+    <path d="M28 327H452" fill="none" stroke="#111" stroke-width="2"/>
+  </g>
+
+  <g fill="#111">
+    <text x="28" y="348" font-family="monospace" font-size="15" font-weight="700" letter-spacing="1.5">THE USUAL SUSPECTS</text>
+    <path d="M28 360H452M28 377H452M28 394H452M28 411H452M28 428H452" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="5 4"/>
+    <g stroke="white" stroke-width="2">
+      <circle cx="81" cy="388" r="14"/>
+      <path d="M54 432v-13a14 14 0 0 1 14-14h26a14 14 0 0 1 14 14v13z"/>
+      <circle cx="187" cy="382" r="14"/>
+      <path d="M160 432v-19a14 14 0 0 1 14-14h26a14 14 0 0 1 14 14v19z"/>
+      <circle cx="293" cy="379" r="15"/>
+      <path d="M266 432v-22a14 14 0 0 1 14-14h26a14 14 0 0 1 14 14v22z"/>
+      <circle cx="399" cy="391" r="14"/>
+      <path d="M372 432v-10a14 14 0 0 1 14-14h26a14 14 0 0 1 14 14v10z"/>
+    </g>
+    <text x="293" y="386" fill="white" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">?</text>
+    <path d="M28 428H452V459H28zM134 428v31m106-31v31m106-31v31" fill="white" stroke="#111" stroke-width="2"/>
+    <rect x="240" y="428" width="106" height="31" fill="#111"/>
+    <g font-family="monospace" font-size="16" font-weight="700" text-anchor="middle">
+      <text x="81" y="449">.Where()</text>
+      <text x="187" y="449">.Select()</text>
+      <text x="293" y="449" fill="white">.Include()</text>
+      <text x="399" y="449">.ToList()</text>
+    </g>
+  </g>
+
+  <rect x="12" y="480" width="456" height="308" fill="#111"/>
+  <text x="28" y="510" fill="white" font-family="monospace" font-size="16" letter-spacing="1.4" font-weight="700">EXHIBIT A</text>
+  <text x="280" y="510" fill="white" font-family="monospace" font-size="16" font-weight="700">SCAN SELECTED</text>
+  <rect id="qr-box" x="28" y="526" width="231" height="231"/>
+  <rect id="link-menu" x="280" y="529" width="170" height="227" data-ink="#fff" data-paper="#111"/>
+  <g fill="white" font-family="monospace" font-size="12" font-weight="700">
+    <text x="28" y="771">WHEEL CLICK: NEXT LINK</text>
+    <text x="28" y="784">HOLD: PREVIOUS LINK</text>
+  </g>
+</svg>

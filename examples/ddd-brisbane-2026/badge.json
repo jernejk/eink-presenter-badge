@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "nickname": "JK",
+  "name": "Jernej Kavka",
+  "role": "Speaker",
+  "event": "DDD Brisbane",
+  "date": "2026-12-05",
+  "date_label": "SAT 5 DEC 2026",
+  "timezone": "Australia/Brisbane",
+  "venue": "QUT Gardens Point",
+  "room": "Blue Room",
+  "room_number": "S403",
+  "start": "14:45",
+  "end": "15:30",
+  "time_label": "2:45 pm",
+  "title_lines": ["The Case of the", "Innocent LINQ Query"],
+  "subtitle": "An EF Core Performance Investigation",
+  "links": [
+    {"id": "blog", "label": "Blog", "display": ["jkdev.me"], "url": "https://jkdev.me/"},
+    {"id": "linkedin", "label": "LinkedIn", "display": ["/in/jernejkavka"], "url": "https://www.linkedin.com/in/jernejkavka/"},
+    {"id": "x", "label": "X", "display": ["@jernej_kavka"], "url": "https://x.com/jernej_kavka"},
+    {"id": "slides", "label": "Slides", "display": ["ddd-bne-2026-", "ef-core.surge.sh"], "url": "https://ddd-bne-2026-ef-core.surge.sh/"}
+  ],
+  "default_link": "blog",
+  "sources": ["https://www.dddbrisbane.com/agenda", "https://jkdev.me/speaking"]
+}

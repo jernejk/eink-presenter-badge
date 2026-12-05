@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "nickname": "JK",
+  "name": "Jernej Kavka",
+  "role": "Co-host · Presenter",
+  "event": "Codex Community Brisbane",
+  "date": "2026-11-16",
+  "date_label": "MON 16 NOV 2026",
+  "timezone": "Australia/Brisbane",
+  "venue": "The Precinct",
+  "room": "Launch Event Space · Level 3",
+  "start": "18:38",
+  "end": "19:01",
+  "time_label": "6:38 pm",
+  "title_lines": ["Many agents.", "Many hours.", "One page."],
+  "subtitle": "A live timeline for an overnight agent run",
+  "links": [
+    {"id": "blog", "label": "Blog", "display": ["jkdev.me"], "url": "https://jkdev.me/"},
+    {"id": "meetup", "label": "Meetup", "display": ["luma.com/0uyxiwqo"], "url": "https://luma.com/0uyxiwqo"},
+    {"id": "slides", "label": "Slides", "display": ["live-timelines-", "20261116.surge.sh"], "url": "https://live-timelines-20261116.surge.sh/"},
+    {"id": "timeline", "label": "Timeline", "display": ["The published run"], "url": "https://live-timelines-20261116.surge.sh/timeline/"}
+  ],
+  "default_link": "blog",
+  "sources": ["https://luma.com/0uyxiwqo", "https://jkdev.me/now", "https://jkdev.me/speaking"]
+}

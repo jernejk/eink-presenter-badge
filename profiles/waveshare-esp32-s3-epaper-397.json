@@ -1,0 +1,9 @@
+{
+  "id": "waveshare-esp32-s3-epaper-397",
+  "model": "Waveshare ESP32-S3-ePaper-3.97",
+  "canvas": {"width": 480, "height": 800},
+  "panel": {"width": 800, "height": 480, "rotation": 270, "format": "mono1-msb-white"},
+  "minimum_qr_module_px": 5,
+  "buttons": {"wheel_up": 4, "wheel_click": 5, "wheel_down": 6, "boot": 0},
+  "reference": "https://docs.waveshare.com/ESP32-S3-ePaper-3.97"
+}
