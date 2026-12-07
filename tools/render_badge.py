@@ -111,10 +111,10 @@ def draw_menu(group, attrs, box, links, selected):
         if active:
             arrow_x, arrow_y = x + width - 17, y + 13
             append(group, "path", d=f"M{arrow_x} {arrow_y}l6 5-6 5z", fill=fg)
-        for index, line in enumerate(link["display"]):
+        for line_index, line in enumerate(link["display"]):
             if len(line) * 8.5 > width - 18:
                 raise ValueError(f"Display text for {link['id']} exceeds the menu row")
-            baseline = 39 if len(link["display"]) == 1 else 34 + 12 * index
+            baseline = 39 if len(link["display"]) == 1 else 34 + 12 * line_index
             append(group, "text", x=x + 9, y=y + baseline, fill=fg,
                    font_family="monospace", font_size=14).text = line
         y += row + gap
