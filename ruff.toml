@@ -1,0 +1,7 @@
+line-length = 100
+
+[lint]
+select = ["E4", "E7", "E9", "F", "PLW2901"]
+
+[format]
+exclude = ["tools/render_badge.py", "tools/build_waveshare.py"]
