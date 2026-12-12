@@ -4,7 +4,7 @@ import Vision
 
 struct Frame: Decodable {
     let file: String
-    let url: String
+    let url: String?
 }
 
 struct RenderRequest: Decodable {
@@ -79,17 +79,19 @@ func render(_ directory: URL) throws {
                 portrait.append(packed)
             }
         }
-        let detector = VNDetectBarcodesRequest()
-        detector.symbologies = [.qr]
-        try VNImageRequestHandler(cgImage: mono.cgImage!).perform([detector])
-        guard detector.results?.compactMap(\.payloadStringValue) == [frame.url] else {
-            throw NSError(domain: "BadgeQR", code: 1, userInfo: [
-                NSLocalizedDescriptionKey: "Expected exactly one QR for \(frame.url) in \(frame.file)"
-            ])
+        if let url = frame.url {
+            let detector = VNDetectBarcodesRequest()
+            detector.symbologies = [.qr]
+            try VNImageRequestHandler(cgImage: mono.cgImage!).perform([detector])
+            guard detector.results?.compactMap(\.payloadStringValue) == [url] else {
+                throw NSError(domain: "BadgeQR", code: 1, userInfo: [
+                    NSLocalizedDescriptionKey: "Expected exactly one QR for \(url) in \(frame.file)"
+                ])
+            }
+            print("PASS \(frame.file) QR decoded to \(url)")
         }
         try mono.representation(using: .png, properties: [:])!.write(to: directory.appendingPathComponent(frame.file + ".png"))
         try portrait.write(to: directory.appendingPathComponent(frame.file + ".mono"))
-        print("PASS \(frame.file): \(w)x\(h) monochrome, QR decoded to \(frame.url)")
     }
 }
 

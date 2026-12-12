@@ -12,6 +12,8 @@
   "room_number": "S403",
   "start": "14:45",
   "end": "15:30",
+  "agenda": "agenda.json",
+  "stamps": ["CASE FILE", "CASE OPEN", "IN SESSION", "CASE CLOSED"],
   "time_label": "2:45 pm",
   "title_lines": ["The Case of the", "Innocent LINQ Query"],
   "subtitle": "An EF Core Performance Investigation",

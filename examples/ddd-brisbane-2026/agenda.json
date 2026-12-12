@@ -1,0 +1,233 @@
+[
+  {
+    "start": "08:00",
+    "sessions": [
+      {
+        "room": "",
+        "title": "Registration",
+        "speaker": ""
+      }
+    ]
+  },
+  {
+    "start": "08:45",
+    "sessions": [
+      {
+        "room": "Keynote Z411",
+        "title": "Welcome and housekeeping",
+        "speaker": ""
+      }
+    ]
+  },
+  {
+    "start": "09:00",
+    "sessions": [
+      {
+        "room": "Keynote Z411",
+        "title": "Laronix Voice AI: restoring speech",
+        "speaker": "Dr Farzaneh Ahmadi"
+      }
+    ]
+  },
+  {
+    "start": "10:00",
+    "sessions": [
+      {
+        "room": "Red Z401",
+        "title": "Clippy to Claude: 40 years of AI hype",
+        "speaker": "Todd Whitehead"
+      },
+      {
+        "room": "Yellow S410",
+        "title": "Interviews: field notes from a recruiter",
+        "speaker": "Harold Liu"
+      },
+      {
+        "room": "Blue S403",
+        "title": "Secure by design: how secure is your project?",
+        "speaker": "Vladimir Roudakov, Janna Malikova"
+      },
+      {
+        "room": "Purple Z406",
+        "title": "Who tests the testers? Testing pipelines",
+        "speaker": "Evan Kohilas"
+      }
+    ]
+  },
+  {
+    "start": "10:45",
+    "sessions": [
+      {
+        "room": "",
+        "title": "Morning tea",
+        "speaker": ""
+      }
+    ]
+  },
+  {
+    "start": "11:10",
+    "sessions": [
+      {
+        "room": "Red Z401",
+        "title": "AI agents are easy until production",
+        "speaker": "Marcel Medina"
+      },
+      {
+        "room": "Yellow S410",
+        "title": "Refactoring your career with transferable skills",
+        "speaker": "Randi Ratnayake"
+      },
+      {
+        "room": "Blue S403",
+        "title": "Poisoned packages in the build pipeline",
+        "speaker": "Chern Loon Chuah, Maverick Doan"
+      },
+      {
+        "room": "Purple Z406",
+        "title": "Wired differently: practical strategies",
+        "speaker": "Ashleigh Wilson"
+      }
+    ]
+  },
+  {
+    "start": "12:05",
+    "sessions": [
+      {
+        "room": "Red Z401",
+        "title": "My coworkers are Markdown files",
+        "speaker": "Aldre Jota"
+      },
+      {
+        "room": "Yellow S410",
+        "title": "101 thoughts before AI takes our jobs",
+        "speaker": "Steve Morris"
+      },
+      {
+        "room": "Blue S403",
+        "title": "Authentication for humans: when passkeys fit",
+        "speaker": "George Coldham"
+      },
+      {
+        "room": "Purple Z406",
+        "title": "The billion-dollar blindspot",
+        "speaker": "Amanda Pitcher"
+      }
+    ]
+  },
+  {
+    "start": "12:50",
+    "sessions": [
+      {
+        "room": "",
+        "title": "Lunch",
+        "speaker": ""
+      }
+    ],
+    "skip_summary": true
+  },
+  {
+    "start": "13:50",
+    "sessions": [
+      {
+        "room": "Red Z401",
+        "title": "OpenClaw and GitHub Copilot: ideas anywhere",
+        "speaker": "Daniel Fang"
+      },
+      {
+        "room": "Yellow S410",
+        "title": "The business of being a developer in the AI era",
+        "speaker": "Andrew Newton"
+      },
+      {
+        "room": "Blue S403",
+        "title": "Diagnosing performance issues at scale",
+        "speaker": "Callum Whyte"
+      },
+      {
+        "room": "Purple Z406",
+        "title": "The developer's guide to speaking human",
+        "speaker": "Damian Karzon"
+      }
+    ]
+  },
+  {
+    "start": "14:45",
+    "sessions": [
+      {
+        "room": "Red Z401",
+        "title": "From friction to flow",
+        "speaker": "Michelle Sandford"
+      },
+      {
+        "room": "Yellow S410",
+        "title": "Engineering talent in the age of AI",
+        "speaker": "Reshma Venugopal"
+      },
+      {
+        "room": "Blue S403",
+        "title": "The Case of the Innocent LINQ Query",
+        "speaker": "Jernej Kavka"
+      },
+      {
+        "room": "Purple Z406",
+        "title": "The assumption gap in technology",
+        "speaker": "Catherine Dimmack"
+      }
+    ]
+  },
+  {
+    "start": "15:30",
+    "sessions": [
+      {
+        "room": "",
+        "title": "Afternoon tea",
+        "speaker": ""
+      }
+    ]
+  },
+  {
+    "start": "15:55",
+    "sessions": [
+      {
+        "room": "Red Z401",
+        "title": "How to train a half-billion-dollar model",
+        "speaker": "Joel Pobar"
+      },
+      {
+        "room": "Yellow S410",
+        "title": "How to pitch your idea",
+        "speaker": "Michelle MishManners Duke"
+      },
+      {
+        "room": "Blue S403",
+        "title": "Silence of the RAMs: memory usage",
+        "speaker": "Oscar Hurst"
+      },
+      {
+        "room": "Purple Z406",
+        "title": "When your leader is struggling",
+        "speaker": "Scott Schultz"
+      }
+    ]
+  },
+  {
+    "start": "17:00",
+    "sessions": [
+      {
+        "room": "Keynote Z411",
+        "title": "Locknote: the case for modular monoliths",
+        "speaker": "Jeremy D. Miller"
+      }
+    ]
+  },
+  {
+    "start": "17:50",
+    "sessions": [
+      {
+        "room": "Keynote Z411",
+        "title": "Closing",
+        "speaker": ""
+      }
+    ]
+  }
+]

@@ -1,6 +1,7 @@
 """Render a badge layout, verify every QR, and pack the selected panel's frames."""
 
 import argparse
+import base64
 import json
 import re
 import shutil
@@ -9,6 +10,8 @@ import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
+
+import agenda
 
 ROOT = Path(__file__).resolve().parents[1]
 SVG = "{http://www.w3.org/2000/svg}"
@@ -146,9 +149,45 @@ def pack_panel(portrait, width, height, panel):
     return frame
 
 
-def write_header(path, frames, default):
-    lines = ["#pragma once", "#include <stdint.h>", f"constexpr unsigned kBadgeStart = {default};",
-             f"constexpr uint8_t kBadgeFrames[{len(frames)}][{len(frames[0])}] = {{"]
+def compress(frame):
+    """Each control byte stores count minus one. High bit means repeat the next byte."""
+    runs = re.finditer(rb"(.)\1{2,127}", frame, re.DOTALL)
+    data = bytearray()
+    pos = 0
+    for run in runs:
+        while pos < run.start():
+            size = min(128, run.start() - pos)
+            data.append(size - 1)
+            data.extend(frame[pos:pos + size])
+            pos += size
+        data.extend((128 + len(run[0]) - 1, frame[pos]))
+        pos = run.end()
+    while pos < len(frame):
+        size = min(128, len(frame) - pos)
+        data.append(size - 1)
+        data.extend(frame[pos:pos + size])
+        pos += size
+    return data
+
+
+def write_header(path, frames, default, badge, slots):
+    lines = ["#pragma once", "#include <stdint.h>", f"constexpr unsigned kBadgeStart = {default};"]
+    if slots:
+        starts = ", ".join(str(agenda.minutes(s["start"])) for s in slots)
+        lines += [f"constexpr int kEventDate = {int(badge['date'].replace('-', ''))};",
+                  f"constexpr int kStart = {agenda.minutes(badge['start'])};",
+                  f"constexpr int kEnd = {agenda.minutes(badge['end'])};",
+                  f"constexpr int kStarts[] = {{{starts}}};",
+                  f"constexpr int kLinks = {len(badge['links'])};",
+                  f'constexpr char kSlotKey[] = "slot-{badge["date"][2:].replace("-", "")}";']
+        packed = bytearray()
+        offsets = [0]
+        for frame in frames:
+            packed.extend(compress(frame))
+            offsets.append(len(packed))
+        lines.append("constexpr unsigned kOffsets[] = {" + ", ".join(map(str, offsets)) + "};")
+        frames = [packed]
+    lines.append(f"constexpr uint8_t kBadgeFrames[{len(frames)}][{len(frames[0])}] = {{")
     for frame in frames:
         lines.append("  {")
         for start in range(0, len(frame), 20):
@@ -168,16 +207,27 @@ def render(args, directory):
     matrices = json.loads(subprocess.check_output([*swift, "qr", *urls]))
     if len(matrices) != len(links):
         raise ValueError("Expected one QR matrix per link")
+    slots = []
+    if "agenda" in badge:
+        slots = read_json(args.badge.parent / badge["agenda"])
+        agenda.validate(badge, slots)
+        if (width, height) != (480, 800):
+            raise ValueError("The agenda layout needs a 480 × 800 canvas")
     frames = []
-    for selected, (link, matrix) in enumerate(zip(links, matrices)):
-        drawing = load_layout(args.layout, badge, width, height)
-        qr, _, *box = replace_mark(drawing, "qr-box", width, height)
-        module = draw_qr(qr, box, matrix, profile["minimum_qr_module_px"])
-        menu, attrs, *box = replace_mark(drawing, "link-menu", width, height)
-        draw_menu(menu, attrs, box, links, selected)
-        file = f"{selected:02d}-{link['id']}"
-        ET.ElementTree(drawing).write(directory / f"{file}.svg", encoding="unicode")
-        frames.append({"file": file, "url": link["url"], "qr_module_px": module})
+    for phase, stamp in enumerate(badge["stamps"] if slots else [""]):
+        for selected, (link, matrix) in enumerate(zip(links, matrices)):
+            drawing = load_layout(args.layout, dict(badge, stamp=stamp), width, height)
+            qr, _, *box = replace_mark(drawing, "qr-box", width, height)
+            module = draw_qr(qr, box, matrix, profile["minimum_qr_module_px"])
+            menu, attrs, *box = replace_mark(drawing, "link-menu", width, height)
+            draw_menu(menu, attrs, box, links, selected)
+            file = f"{selected:02d}-{link['id']}" + ("", "-before", "-live", "-after")[phase]
+            ET.ElementTree(drawing).write(directory / f"{file}.svg", encoding="unicode")
+            frames.append({"file": file, "url": link["url"], "qr_module_px": module})
+    if slots:
+        for file, svg in agenda.pages(badge, slots):
+            (directory / f"{file}.svg").write_text(svg, encoding="utf-8")
+            frames.append({"file": file})
     (directory / "request.json").write_text(json.dumps(dict(width=width, height=height, frames=frames)))
     subprocess.run([*swift, "render", str(directory)], check=True)
     buffers = [
@@ -185,9 +235,9 @@ def render(args, directory):
         for frame in frames
     ]
     default = next(index for index, link in enumerate(links) if link["id"] == badge["default_link"])
-    write_header(directory / "BadgeFrames.h", buffers, default)
+    write_header(directory / "BadgeFrames.h", buffers, default, badge, slots)
     manifest = {"display": profile["id"], "canvas": profile["canvas"], "panel": profile["panel"],
-                "start_frame": default, "frames": frames}
+                "start_frame": default, "agenda": bool(slots), "frames": frames}
     (directory / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     args.out.mkdir(parents=True, exist_ok=True)
     for frame in frames:
@@ -195,7 +245,16 @@ def render(args, directory):
             shutil.copyfile(directory / f"{frame['file']}.{suffix}", args.out / f"{frame['file']}.{suffix}")
     for file in ("manifest.json", "BadgeFrames.h"):
         shutil.copyfile(directory / file, args.out / file)
-    print(f"Generated {len(frames)} verified frames in {args.out}")
+    if slots:
+        preview = dict(event=badge["event"], link=default, labels=[link["label"] for link in links],
+                       start=agenda.minutes(badge["start"]), end=agenda.minutes(badge["end"]),
+                       starts=[agenda.minutes(slot["start"]) for slot in slots], stamps=badge["stamps"],
+                       images=[base64.b64encode((directory / (f["file"] + ".png")).read_bytes()).decode("ascii")
+                               for f in frames])
+        template = (ROOT / "tools/agenda_preview.html").read_text()
+        data = json.dumps(preview).replace("<", r"\u003c")
+        (args.out / "preview.html").write_text(template.replace("__DATA__", data))
+    print(f"Generated {len(frames)} frames in {args.out}")
 
 
 def main():

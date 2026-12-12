@@ -32,7 +32,12 @@ def main():
         sketch.mkdir()
         for filename in DRIVER_FILES:
             shutil.copyfile(args.driver / filename, sketch / filename)
-        shutil.copyfile(ROOT / "firmware/waveshare/PresenterBadge.ino", sketch / "PresenterBadge.ino")
+        source = ROOT / "firmware/waveshare"
+        if manifest.get("agenda"):
+            shutil.copyfile(source / "agenda/AgendaBadge.ino", sketch / "PresenterBadge.ino")
+            shutil.copyfile(source / "agenda/Schedule.h", sketch / "Schedule.h")
+        else:
+            shutil.copyfile(source / "PresenterBadge.ino", sketch / "PresenterBadge.ino")
         shutil.copyfile(args.frames / "BadgeFrames.h", sketch / "BadgeFrames.h")
         binary = directory / "output"
         subprocess.run(

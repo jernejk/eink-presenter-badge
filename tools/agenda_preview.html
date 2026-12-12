@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presenter badge rehearsal</title>
+<style>
+:root{color-scheme:light dark;font:14px/1.45 var(--font-sans,system-ui)}
+body{margin:0}
+main{display:grid;grid-template-columns:minmax(0,360px) minmax(220px,280px);gap:24px;align-items:center;justify-content:center}
+img{display:block;width:100%;aspect-ratio:3/5;box-sizing:border-box;border:1px solid var(--border,#8888)}
+small{font:600 11px var(--font-mono,monospace);letter-spacing:.09em;text-transform:uppercase}
+h2{font-size:24px;letter-spacing:-.04em;margin:4px 0 18px}
+nav,.keys{display:grid;gap:6px;grid-template-columns:repeat(2,1fr)}
+nav{grid-template-columns:repeat(3,1fr)}
+button,select{font:inherit;font-weight:550;border:1px solid var(--border,#8888);background:var(--card,transparent);border-radius:var(--radius,7px);color:inherit;padding:9px 4px;cursor:pointer}
+button:hover{background:var(--secondary,#8883)}
+button[aria-pressed=true]{background:var(--foreground,CanvasText);color:var(--background,Canvas)}
+button:disabled{cursor:default;opacity:.4}
+label{display:block;margin:20px 0 6px}
+select{display:block;width:100%;background:var(--background,Canvas);padding:8px}
+p{margin:10px 0 20px;min-height:3em}
+#home{grid-column:span 2}
+#caption{margin:14px 0 0;font:12px var(--font-mono,monospace)}
+@media(max-width:540px){main{grid-template-columns:1fr;gap:12px}img{max-width:270px;margin:auto}h2{font-size:19px;margin:2px 0 8px}label{margin-top:12px}p{min-height:0;margin:8px 0}}
+</style>
+<main>
+<img id="screen" alt="Monochrome e-ink badge preview">
+<section>
+<small id="event"></small><h2>Badge rehearsal</h2>
+<nav aria-label="View">
+<button id="profile">Profile</button><button id="summary">Now / next</button><button id="agenda">Agenda</button>
+</nav>
+<label for="clock"><small>Event time · Brisbane</small></label>
+<select id="clock"></select>
+<p id="help"></p>
+<div class="keys">
+<button id="up">↑ Up</button><button id="down">↓ Down</button>
+<button id="click">Click</button><button id="hold">Hold</button>
+<button id="home">BOOT · Back to profile</button>
+</div>
+<div id="caption" aria-live="polite"></div>
+</section>
+</main>
+<script>
+const data = __DATA__;
+const el = id => document.getElementById(id);
+let view = 'profile', link = data.link, slot = 0, saved = -1;
+const count = data.starts.length, links = data.labels.length;
+el('event').textContent = data.event;
+const clock = el('clock');
+const choices = [...new Set([data.start - 1, data.start, data.end, ...data.starts])].sort((a,b) => a-b);
+for (const m of choices) {
+  const hour = Math.floor(m / 60);
+  const time = (hour%12 || 12) + ':' + String(m%60).padStart(2, '0') + (hour < 12 ? ' am' : ' pm');
+  clock.add(new Option(time + (m === data.start ? ' · Talk starts' : m === data.end ? ' · Talk ends' : ''), m));
+}
+clock.add(new Option('Clock unset', -1));
+clock.value = data.start;
+function active() { return data.starts.filter(m => m <= +clock.value).length - 1 }
+function show(next) {
+  if (next === 'agenda') slot = Math.max(0, +clock.value < 0 ? saved : active());
+  view = next;
+  render();
+}
+function render() {
+  const m = +clock.value, offline = m < 0;
+  if (!offline && active() >= 0) saved = active();
+  const phase = offline ? 0 : m < data.start ? 1 : m < data.end ? 2 : 3;
+  let index = phase * links + link;
+  const profile = view === 'profile', agenda = view === 'agenda';
+  if (agenda) index = 4 * links + slot;
+  if (view === 'summary') index = 4 * links + count + (offline ? count + 2 + saved : active()) + 1;
+  el('screen').src = 'data:image/png;base64,' + data.images[index];
+  for (const key of ['profile','summary','agenda']) el(key).setAttribute('aria-pressed', key === view);
+  el('up').disabled = agenda && slot === 0;
+  el('down').disabled = agenda && slot === count - 1;
+  el('click').disabled = !(profile || (agenda && offline));
+  el('hold').disabled = !profile;
+  el('home').disabled = profile;
+  el('help').textContent = profile ? 'Click for the next QR or hold for the previous one. Up opens the agenda. Down shows what’s next.' :
+    agenda ? 'Browse slots with Up and Down.' + (offline ? ' Click to save this slot.' : ' Change the time to test the session stamp.') :
+    'Down opens the full agenda. Up returns to the profile.';
+  el('caption').textContent = profile ? data.labels[link] + ' · ' + data.stamps[phase] :
+    agenda ? 'Slot ' + (slot + 1) + ' of ' + count : offline ? 'Saved schedule' : 'Live schedule';
+}
+for (const key of ['profile','summary','agenda']) el(key).onclick = () => show(key);
+el('home').onclick = () => show('profile');
+el('up').onclick = () => view === 'agenda' ? (slot--, render()) : show(view === 'profile' ? 'agenda' : 'profile');
+el('down').onclick = () => view === 'agenda' ? (slot++, render()) : show(view === 'profile' ? 'summary' : 'agenda');
+el('click').onclick = () => {
+  if (view === 'agenda') { saved = slot; show('summary'); }
+  else { link = (link + 1) % links; render(); }
+};
+el('hold').onclick = () => { link = (link + links - 1) % links; render(); };
+clock.onchange = render;
+render();
+</script></html>

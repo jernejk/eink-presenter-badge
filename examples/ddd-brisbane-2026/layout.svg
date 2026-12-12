@@ -14,10 +14,10 @@
     <text x="174" y="132" font-size="29" font-weight="700">({{name}})</text>
     <text x="28" y="192" font-size="25" font-weight="700">{{time_label}}</text>
     <path d="M131 170V194M300 170V194" stroke="white" stroke-width="2"/>
-    <text x="149" y="192" font-size="24" font-weight="700">{{room}}</text>
+    <text x="143" y="190" font-size="18" font-weight="700">{{room}} {{room_number}}</text>
     <g transform="rotate(-4 381 181)">
       <rect x="319" y="168" width="124" height="27" fill="none" stroke="white" stroke-width="2"/>
-      <text id="phase" x="381" y="187" font-family="monospace" font-size="15" font-weight="700" text-anchor="middle">{{room_number}}</text>
+      <text id="phase" x="381" y="187" font-family="monospace" font-size="15" font-weight="700" text-anchor="middle">{{stamp}}</text>
     </g>
   </g>
 
@@ -58,7 +58,7 @@
   <rect id="qr-box" x="28" y="526" width="231" height="231"/>
   <rect id="link-menu" x="280" y="529" width="170" height="227" data-ink="#fff" data-paper="#111"/>
   <g fill="white" font-family="monospace" font-size="12" font-weight="700">
-    <text x="28" y="771">WHEEL CLICK: NEXT LINK</text>
-    <text x="28" y="784">HOLD: PREVIOUS LINK</text>
+    <text x="28" y="771">CLICK NEXT / HOLD BACK</text>
+    <text x="28" y="784">UP AGENDA / DOWN NOW</text>
   </g>
 </svg>

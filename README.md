@@ -29,6 +29,12 @@ Each link gets a native-size PNG and an SVG with the corresponding row highlight
 
 Event content lives in `badge.json`. The layout owns typography, QR placement and the contact menu. A profile describes canvas dimensions, rotation and pixel packing. To bring up another board, follow the [display profile guide](profiles/README.md).
 
-The original DDD badge also had a live clock stamp and offline agenda. The example keeps its recognizable layout. The reference sketch covers the presenter badge and link controls.
+## Try the DDD agenda
+
+Open `build/ddd/preview.html` after rendering. Use the event time selector to rehearse the talk, try a missing clock and browse the schedule. The preview embeds the same 1-bit PNGs used by the firmware.
+
+[DDD Brisbane](examples/ddd-brisbane-2026/) includes a timed stamp, Now / Next and a 14-slot offline agenda. The stamp changes independently of the selected QR. If the clock loses power, the badge shows a neutral Case File stamp and labels the saved slot. The [Codex Community example](examples/codex-community-brisbane-2026-11-16/) keeps the simpler link-only sketch.
+
+Run `python3 -B tests/check.py build/ddd` to check the DDD schedule and compare every frame from the C++ decoder with the rotated PNG pixels.
 
 [Agent instructions](AGENTS.md) · [Waveshare build and flash guide](profiles/waveshare-esp32-s3-epaper-397.md)
