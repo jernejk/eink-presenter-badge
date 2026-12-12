@@ -23,6 +23,15 @@ struct Schedule {
   View view = View::Profile;
 
   void update(int date, int minute) {
+#ifdef EVENT_SHIFT_MINUTES
+    // Translate the RTC day and its neighbours to event-local minutes, including year boundaries.
+    if (date == kEventDate || date == kPreviousDay || date == kFollowingDay) {
+      minute += EVENT_SHIFT_MINUTES;
+      if (date == kPreviousDay) minute -= 1440;
+      if (date == kFollowingDay) minute += 1440;
+      date = minute < 0 ? kPreviousDay : minute >= 1440 ? kFollowingDay : kEventDate;
+    }
+#endif
     // A clock that has jumped back before a previously reached session is unreliable.
     if (!date || (date < kEventDate && saved >= 0)) {
       phase = 0;

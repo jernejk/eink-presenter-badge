@@ -1,0 +1,58 @@
+[
+  {
+    "start": "11:30",
+    "sessions": [
+      {
+        "room": "Main M100",
+        "title": "Welcome",
+        "speaker": ""
+      }
+    ]
+  },
+  {
+    "start": "12:00",
+    "sessions": [
+      {
+        "room": "River R101",
+        "title": "How slow is slow?",
+        "speaker": "Sam Sample"
+      },
+      {
+        "room": "Park P102",
+        "title": "Design for a tiny screen",
+        "speaker": "Taylor Example"
+      }
+    ]
+  },
+  {
+    "start": "13:00",
+    "sessions": [
+      {
+        "room": "",
+        "title": "Lunch",
+        "speaker": ""
+      }
+    ],
+    "skip_summary": true
+  },
+  {
+    "start": "14:15",
+    "sessions": [
+      {
+        "room": "River R101",
+        "title": "Where did that second go?",
+        "speaker": "Alex Example"
+      }
+    ]
+  },
+  {
+    "start": "15:00",
+    "sessions": [
+      {
+        "room": "Main M100",
+        "title": "Closing",
+        "speaker": ""
+      }
+    ]
+  }
+]

@@ -24,14 +24,14 @@ Run `arduino-cli board list` and confirm the board and active data port. On the 
 
 ```sh
 esptool --chip esp32s3 --port /dev/cu.usbmodem101 --before usb-reset \
-  write-flash 0x10000 build/ddd/PresenterBadge.bin
+  --after watchdog-reset write-flash 0x10000 build/ddd/PresenterBadge.bin
 ```
 
 Check that the power-on QR matches the default, a click moves forward, a hold moves backward and an actual phone opens the selected link. The e‑ink retains its most recent image without power. Refresh and button input resume with power.
 
 ## Offline agenda and clock
 
-Set `agenda` in the badge JSON to a sibling schedule file and include four `stamps` in neutral, before, live and after order. The layout must include `{{stamp}}`. The first version supports a single Brisbane date, a 480 × 800 canvas and the board's local AEST clock. Omit the agenda to use the link-only sketch.
+Set `agenda` in the badge JSON to a sibling schedule file and include four `stamps` in neutral, before, live and after order. The layout must include `{{stamp}}`. Use one local date per build and a 480 × 800 canvas. The board keeps AEST for compatibility with the original badge. The renderer calculates the event timezone offset for the chosen date and the firmware adjusts the day and time. Dates with a daylight-saving transition are rejected. Use a link-only card on those days. Omit the agenda to use the link-only sketch.
 
 The [schedule](../examples/ddd-brisbane-2026/agenda.json) is a list of increasing HH:MM start times. Each slot takes one to four sessions with `room`, `title` and `speaker` strings. End each nonempty room label with a space and a short room code such as S403. Use `skip_summary` for lunch. Match the badge name exactly in the speaker field to highlight the presenter's session. Inspect each render for fit. The builder packs the schedule images with run-length encoding and the board expands one 48,000-byte panel buffer at a time.
 
@@ -43,3 +43,9 @@ python3 -B tools/agenda_usb.py sync --port /dev/cu.usbmodem101
 ```
 
 For compatibility with the conference build, the last slot is a zero-based index in the `ddd-agenda` preferences namespace under `slot-YYMMDD`. The serial status reports one-based link and slot numbers and a zero-based frame index into the manifest. The USB commands `NEXT`, `PREV`, `UP`, `DOWN` and `BOOT` exercise navigation. Send each with a newline and use `STATUS` to confirm the resulting view.
+
+### Repeat the DDD hardware check
+
+The 3.97-inch reference unit has 16 MB of flash, octal PSRAM and a factory app partition at `0x10000`. Verify your own board and partition table before writing. Keep the bootloader, partition table and saved preferences intact. Use the app image only. Check that the flash tool reports a verified hash.
+
+On 12 December 2026 the installed DDD build passed the following over USB. With the clock unset, PREV wrapped from Blog to Slides, DOWN twice reopened saved slot 5, and BOOT restored Slides. At the event times of 14:44, 14:45 and 15:30 the badge reported frames 7, 11 and 15 for Slides. For a repeatable simulation, use the time selector in the preview. After a hardware test sync the real time and check the selected link. The reference profile took about seven seconds to redraw. Physical button feel, orientation, ghosting and phone scanning still need a person at the panel.

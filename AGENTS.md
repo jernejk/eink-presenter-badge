@@ -1,6 +1,10 @@
-# Build a presenter badge
+# Build an event badge
 
 This repository separates the event facts, the artwork and the display integration. Use `badge.json` for the event, `layout.svg` for the design, and a file in [profiles](profiles/) for the exact device. The provided adapter targets Waveshare ESP32-S3-ePaper-3.97.
+
+## Pick a starting point
+
+Use [role cards](examples/roles/) for attendees, presenters and organisers. For a live event confirm the role and public destination before selecting the first QR. Keep the fictional examples separate from real event data. See [Sessionize](docs/sessionize.md) for a local schedule import. Use [DDD](examples/ddd-brisbane-2026/) for custom artwork and offline navigation.
 
 ## Create or update an example
 
@@ -25,6 +29,6 @@ Text nodes in the SVG can use `{{nickname}}`, `{{name}}` and any other string fi
 
 Use the [profile guide](profiles/README.md) to add a display. A similar product name alone cannot establish panel timing, pin assignments, orientation or flash layout.
 
-The reference badge holds the last image and redraws only when a link changes. For timed states or an agenda, keep the schedule and clock handling separate from the artwork. Use the event timezone, show an honest fallback when the clock is missing, and let the presenter return to their badge in one action. Build and verify those features on the target hardware before describing them as supported.
+The link-only badge redraws on link changes. The agenda sketch also redraws when its visible schedule or stamp changes. For timed states or an agenda, keep the schedule and clock handling separate from the artwork. Use the event timezone, show an honest fallback when the clock is missing, and let the presenter return to their badge in one action. Build and verify those features on the target hardware before describing them as supported.
 
 Keep public URLs and example assets in git. Keep device backups, network credentials and build output local.

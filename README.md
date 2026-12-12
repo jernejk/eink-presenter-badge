@@ -1,19 +1,38 @@
-# E‑ink Presenter Badge
+# E-ink event badges
 
-An AI-assisted way to turn a real event, a presenter name, and a few links into a pocket-sized e‑ink badge. Build the artwork from a readable event file, then use a display profile to turn it into a firmware-ready frame.
+Wear your name, give someone a link and find your next session without unlocking a phone. Start with a role card or reproduce JK's conference badge. The Waveshare 3.97-inch ESP32-S3 is the first supported board. You can try the whole schedule on a Mac without a board.
+
+| [Attendee](examples/roles/attendee.json) | [Presenter](examples/roles/presenter.json) | [Organiser](examples/roles/organiser.json) |
+| --- | --- | --- |
+| ![Fictional attendee with a profile QR](examples/roles/attendee.png) | ![Fictional presenter with a slides QR](examples/roles/presenter.png) | ![Fictional organiser with a program QR](examples/roles/organiser.png) |
+
+## Run a mock event
+
+Use macOS, Python 3.9+ and the Swift command-line tools. No Python packages or accounts are required. From the repository root, run
+
+```sh
+python3 -B tools/make_badge.py examples/roles/attendee.json --out build/attendee
+open build/attendee/preview.html
+```
+
+Try Up for the agenda, Down for Now / Next and Hold for the previous QR. Choose a different time or simulate losing the clock. River City Dev Day uses fictional data and placeholder URLs.
+
+[Personalise a role card](examples/roles/) · [Import a Sessionize schedule](docs/sessionize.md) · [Compile and install](profiles/waveshare-esp32-s3-epaper-397.md)
+
+## Real events
 
 | [DDD Brisbane 2026](examples/ddd-brisbane-2026/) | [Codex Community Brisbane](examples/codex-community-brisbane-2026-11-16/) |
 | :---: | :---: |
 | <img src="examples/ddd-brisbane-2026/preview.png" width="278" alt="JK's DDD Brisbane LINQ talk with a suspect lineup and Slides selected"> | <img src="examples/codex-community-brisbane-2026-11-16/preview.png" width="278" alt="JK's Codex Community Brisbane talk with a small agent timeline diagram and Slides selected"> |
 | **Case File** · 5 Dec 2026 · Blue Room S403 | **Many agents. Many hours. One page.** · 16 Nov 2026 · The Precinct |
 
-## Make a badge
+## Reproduce JK’s DDD Brisbane badge
 
-Give your coding agent this repository and a prompt like:
+You can give your coding agent this repository and a short brief.
 
 > Read AGENTS.md. Make a presenter badge for my upcoming talk. Use this event listing, my public speaker page, and my slides URL. Start with the Waveshare 3.97-inch profile. Show me the native-size previews before deployment.
 
-The workflow is also usable from a terminal. This renders the DDD example on macOS using Python 3 and the Swift command-line tools. It needs no Python packages.
+The workflow is also usable from a terminal. The command below renders the real conference example, including the shortened schedule from the organiser’s public agenda.
 
 ```sh
 python3 -B tools/render_badge.py examples/ddd-brisbane-2026/badge.json --out build/ddd

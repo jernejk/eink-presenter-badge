@@ -29,7 +29,7 @@ p{margin:10px 0 20px;min-height:3em}
 <nav aria-label="View">
 <button id="profile">Profile</button><button id="summary">Now / next</button><button id="agenda">Agenda</button>
 </nav>
-<label for="clock"><small>Event time · Brisbane</small></label>
+<label for="clock"><small>Event time · <span id="zone"></span></small></label>
 <select id="clock"></select>
 <p id="help"></p>
 <div class="keys">
@@ -46,12 +46,14 @@ const el = id => document.getElementById(id);
 let view = 'profile', link = data.link, slot = 0, saved = -1;
 const count = data.starts.length, links = data.labels.length;
 el('event').textContent = data.event;
+el('zone').textContent = data.zone.split('/').pop().replaceAll('_', ' ');
+const subject = ['Presenter','Speaker'].includes(data.role) ? 'Talk' : 'Event';
 const clock = el('clock');
 const choices = [...new Set([data.start - 1, data.start, data.end, ...data.starts])].sort((a,b) => a-b);
 for (const m of choices) {
   const hour = Math.floor(m / 60);
   const time = (hour%12 || 12) + ':' + String(m%60).padStart(2, '0') + (hour < 12 ? ' am' : ' pm');
-  clock.add(new Option(time + (m === data.start ? ' · Talk starts' : m === data.end ? ' · Talk ends' : ''), m));
+  clock.add(new Option(time + (m === data.start ? ' · ' + subject + ' starts' : m === data.end ? ' · ' + subject + ' ends' : ''), m));
 }
 clock.add(new Option('Clock unset', -1));
 clock.value = data.start;

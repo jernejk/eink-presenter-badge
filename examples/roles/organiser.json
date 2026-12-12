@@ -1,0 +1,36 @@
+{
+  "role": "Organiser",
+  "nickname": "Alex",
+  "name": "Alex Example",
+  "event": "River City Dev Day",
+  "date": "2026-09-12",
+  "timezone": "Australia/Brisbane",
+  "title_lines": [
+    "First time here?",
+    "Say hello."
+  ],
+  "subtitle": "Ask me about rooms or accessibility.",
+  "links": [
+    [
+      "Program",
+      "example.org/day",
+      "https://example.org/day"
+    ],
+    [
+      "Venue",
+      "example.org/map",
+      "https://example.org/map"
+    ],
+    [
+      "Feedback",
+      "example.org/rate",
+      "https://example.org/rate"
+    ]
+  ],
+  "sources": [
+    "https://example.org/"
+  ],
+  "agenda": "agenda.json",
+  "start": "11:30",
+  "end": "15:15"
+}

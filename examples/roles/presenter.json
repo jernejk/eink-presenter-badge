@@ -1,0 +1,36 @@
+{
+  "role": "Presenter",
+  "nickname": "Alex",
+  "name": "Alex Example",
+  "event": "River City Dev Day",
+  "date": "2026-09-12",
+  "timezone": "Australia/Brisbane",
+  "title_lines": [
+    "Where did that",
+    "second go?"
+  ],
+  "subtitle": "2:15 pm · River Room R101",
+  "links": [
+    [
+      "Slides",
+      "example.org/talk",
+      "https://example.org/talk"
+    ],
+    [
+      "Code",
+      "example.org/demo",
+      "https://example.org/demo"
+    ],
+    [
+      "Profile",
+      "example.org/me",
+      "https://example.org/me"
+    ]
+  ],
+  "sources": [
+    "https://example.org/"
+  ],
+  "agenda": "agenda.json",
+  "start": "14:15",
+  "end": "15:00"
+}

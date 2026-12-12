@@ -1,0 +1,31 @@
+{
+  "role": "Attendee",
+  "nickname": "Alex",
+  "name": "Alex Example",
+  "event": "River City Dev Day",
+  "date": "2026-09-12",
+  "timezone": "Australia/Brisbane",
+  "title_lines": [
+    "Ask me about",
+    "slow queries"
+  ],
+  "subtitle": "I’m here to swap debugging stories.",
+  "links": [
+    [
+      "Profile",
+      "example.org/me",
+      "https://example.org/me"
+    ],
+    [
+      "Projects",
+      "example.org/lab",
+      "https://example.org/lab"
+    ]
+  ],
+  "sources": [
+    "https://example.org/"
+  ],
+  "agenda": "agenda.json",
+  "start": "11:30",
+  "end": "15:15"
+}

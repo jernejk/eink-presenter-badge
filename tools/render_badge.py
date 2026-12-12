@@ -2,6 +2,7 @@
 
 import argparse
 import base64
+from datetime import date, timedelta
 import json
 import re
 import shutil
@@ -105,6 +106,7 @@ def draw_menu(group, attrs, box, links, selected):
     row = min(54, (height - gap * (len(links) - 1)) // len(links))
     if row < 50:
         raise ValueError("Allow a 50px row for each link and a 9px gap")
+    y += (height - (row + gap) * len(links) + gap) // 2
     for index, link in enumerate(links):
         active = index == selected
         fg, bg = (paper, ink) if active else (ink, paper)
@@ -180,6 +182,13 @@ def write_header(path, frames, default, badge, slots):
                   f"constexpr int kStarts[] = {{{starts}}};",
                   f"constexpr int kLinks = {len(badge['links'])};",
                   f'constexpr char kSlotKey[] = "slot-{badge["date"][2:].replace("-", "")}";']
+        shift = agenda.shift_minutes(badge)
+        if shift:
+            day = date.fromisoformat(badge["date"])
+            lines.append(f"#define EVENT_SHIFT_MINUTES ({shift})")
+            for label, delta in (("Previous", -1), ("Following", 1)):
+                adjacent = day + timedelta(days=delta)
+                lines.append(f"constexpr int k{label}Day = {adjacent:%Y%m%d};")
         packed = bytearray()
         offsets = [0]
         for frame in frames:
@@ -246,7 +255,7 @@ def render(args, directory):
     for file in ("manifest.json", "BadgeFrames.h"):
         shutil.copyfile(directory / file, args.out / file)
     if slots:
-        preview = dict(event=badge["event"], link=default, labels=[link["label"] for link in links],
+        preview = dict(event=badge["event"], zone=badge["timezone"], role=badge["role"], link=default, labels=[link["label"] for link in links],
                        start=agenda.minutes(badge["start"]), end=agenda.minutes(badge["end"]),
                        starts=[agenda.minutes(slot["start"]) for slot in slots], stamps=badge["stamps"],
                        images=[base64.b64encode((directory / (f["file"] + ".png")).read_bytes()).decode("ascii")

@@ -1,5 +1,6 @@
 """Offline schedule pages for the 480 × 800 portrait layout."""
-from datetime import date
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from html import escape
 import re
 import textwrap
@@ -11,10 +12,22 @@ def minutes(value):
     return int(value[:2]) * 60 + int(value[3:])
 
 
+def shift_minutes(badge):
+    """The device RTC stays on Brisbane time. Translate the single local event day."""
+    day = date.fromisoformat(badge["date"])
+    zone = ZoneInfo(badge["timezone"])
+    start = datetime(day.year, day.month, day.day, tzinfo=zone)
+    offsets = {(start + timedelta(hours=h)).utcoffset() for h in range(24)}
+    if len(offsets) != 1:
+        raise ValueError("Clock changes on the event date require a custom schedule")
+    return int(offsets.pop().total_seconds() // 60) - 600
+
+
 def validate(badge, slots):
     day = date.fromisoformat(badge["date"])
-    if not 2000 <= day.year <= 2099 or badge["timezone"] != "Australia/Brisbane":
-        raise ValueError("Agenda RTC support requires a Brisbane event in 2000–2099")
+    if not 2000 <= day.year <= 2099:
+        raise ValueError("Agenda RTC support requires a date in 2000–2099")
+    shift_minutes(badge)
     if minutes(badge["start"]) >= minutes(badge["end"]):
         raise ValueError("Talk must finish after its start on the same day")
     stamps = badge["stamps"]
@@ -87,7 +100,7 @@ def full(badge, slots, index):
     body += rect(24, 188, 432, 2) + rect(24, 184, round(432 * (index + 1) / len(slots)), 8)
     for i, s in enumerate(sessions):
         y = 204 + i * 127
-        own = s["speaker"] == badge["name"]
+        own = badge["role"] in ("Presenter", "Speaker") and s["speaker"] == badge["name"]
         if s["room"]:
             body += rect(24, y, 158, 28) + label(32, y + 20, s["room"].upper(), 17, white=True, mono=True)
         if own:
@@ -115,7 +128,7 @@ def session_rows(slot, badge, y):
     for i, s in enumerate(slot["sessions"]):
         row = y + i * 60
         code = s["room"].split()[-1] if s["room"].strip() else ""
-        own = s["speaker"] == badge["name"]
+        own = badge["role"] in ("Presenter", "Speaker") and s["speaker"] == badge["name"]
         if code:
             body += rect(22, row, 68, 36)
             if not own:
@@ -129,6 +142,7 @@ def session_rows(slot, badge, y):
 
 def summary(badge, slots, index, saved=False):
     count = len(slots)
+    zone = "AEST" if badge["timezone"] == "Australia/Brisbane" else "LOCAL TIME"
     if saved and index < 0:
         body = label(24, 222, "No slot saved", 38)
         for i, instruction in enumerate(("Press Down for the full agenda.", "Browse with Up and Down.",
@@ -138,7 +152,7 @@ def summary(badge, slots, index, saved=False):
     if index == count:
         body = label(24, 232, "Event finished", 42)
         body += label(24, 284, "Browse the full agenda with Down.", 23, bold=False)
-        return page(badge, "Now / next", "AEST", body, "DOWN  FULL AGENDA")
+        return page(badge, "Now / next", zone, body, "DOWN  FULL AGENDA")
     following = next((i for i in range(index + 1, count) if not slots[i].get("skip_summary")), count)
     body = ""
     for y, n, title in [(130, index, "SAVED" if saved else "NOW"),
@@ -160,7 +174,7 @@ def summary(badge, slots, index, saved=False):
             body += label(26, y + 240, session["speaker"], 19, bold=False)
         else:
             body += session_rows(slot, badge, y + 56)
-    return page(badge, "Saved slot" if saved else "Now / next", "CLOCK UNSET" if saved else "AEST",
+    return page(badge, "Saved slot" if saved else "Now / next", "CLOCK UNSET" if saved else zone,
                 body, "DOWN  FULL AGENDA")
 
 
