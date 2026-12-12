@@ -1,6 +1,6 @@
 # Waveshare ESP32-S3-ePaper-3.97
 
-The presenter canvas is **480 × 800**. The vendor driver expects **800 × 480** controller memory with black pixels as zero, white pixels as one and bits ordered most-significant first. The rotated layout uses `(x, y) → (y, 479 − x)`. [Machine-readable profile](waveshare-esp32-s3-epaper-397.json) · [Vendor documentation](https://docs.waveshare.com/ESP32-S3-ePaper-3.97)
+The presenter canvas is **480 × 800**. The vendor driver expects **800 × 480** controller memory with black pixels as zero, white pixels as one and bits ordered most-significant first. At 270° the packer sends canvas `(x, y)` to panel `(y, canvas_width − 1 − x)`. [Machine-readable profile](waveshare-esp32-s3-epaper-397.json) · [Vendor documentation](https://docs.waveshare.com/ESP32-S3-ePaper-3.97)
 
 ## Controls
 
